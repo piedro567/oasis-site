@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oasis Caribe - Construcción de Piscinas y Ranchones</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: url('img/f19.webp') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+    header {
+      background: rgba(0,153,204,0.85);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { margin: 5px 0 0; font-style: italic; }
+    nav {
+      background: rgba(0,102,153,0.9);
+      padding: 10px; text-align: center;
+    }
+    nav a {
+      color: white; margin: 0 15px;
+      text-decoration: none; font-weight: bold;
+    }
+    section {
+      padding: 40px 20px; max-width: 1000px;
+      margin: auto; background: rgba(255,255,255,0.9);
+      border-radius: 10px; margin-top: 20px;
+    }
+    h2 { color: #006699; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+    table, th, td { border: 1px solid #ccc; }
+    th, td { padding: 12px; text-align: left; }
+    th { background: #0099cc; color: white; }
+    footer {
+      background: rgba(0,102,153,0.9); color: white;
+      text-align: center; padding: 15px; margin-top: 30px;
+    }
+    .btn {
+      display: inline-block; background: linear-gradient(135deg, #0099cc, #006699);
+      color: white; padding: 12px 25px; text-decoration: none;
+      border-radius: 30px; font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background: linear-gradient(135deg, #00bfff, #004466); transform: scale(1.05); }
+    .contact-btn { margin: 8px 0; display: inline-block; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .grid img { width: 100%; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+    .grid p { text-align: center; margin-top: 8px; font-weight: bold; }
+    .calc-box {
+      margin-top: 20px; padding: 20px; background: #eef;
+      border-radius: 10px;
+    }
+    .calc-box input {
+      padding: 8px; margin: 5px; border-radius: 5px; border: 1px solid #ccc;
+    }
+    .calc-result { margin-top: 10px; font-weight: bold; color: #006699; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Oasis Caribe</h1>
+  <p>Transformamos tu espacio en un oasis de confort</p>
+</header>
+
+<nav>
+  <a href="#servicios">Servicios</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#equipo">Únete</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="servicios">
+  <h2>Servicios y Costos</h2>
+  <p>Con más de 10 años de experiencia, ofrecemos calidad, transparencia y precios competitivos. Tu proyecto está en buenas manos.</p>
+  <table>
+    <tr><th>Servicio</th><th>Costo por m² (USD)</th><th>Incluye</th></tr>
+    <tr><td>Excavación y preparación</td><td>25</td><td>Mano de obra, limpieza y nivelación</td></tr>
+    <tr><td>Estructura de hormigón armado</td><td>150</td><td>Cemento, acero, encofrado y vertido</td></tr>
+    <tr><td>Revestimiento impermeable</td><td>40</td><td>Resano fino + pintura especial</td></tr>
+    <tr><td>Colocación de bloques</td><td>20</td><td>Bloques puestos con mortero</td></tr>
+    <tr><td>Pintura decorativa</td><td>10</td><td>Acabado final, color a elección</td></tr>
+    <tr><td>Instalación de sistema de filtrado</td><td>60</td><td>Bomba, filtro y tuberías</td></tr>
+    <tr><td>Iluminación subacuática LED</td><td>35</td><td>Luces sumergibles con tablero eléctrico</td></tr>
+  </table>
+  <p><strong>Paquetes cerrados:</strong></p>
+  <ul>
+    <li>Piscina pequeña 3 × 6 m²: 6,750 USD</li>
+    <li>Piscina estándar 8 × 4 m²: 12,000 USD</li>
+    <li>Piscina familiar 10 × 5 m²: 18,750 USD</li>
+  </ul>
+
+  <!-- Calculadora -->
+  <div class="calc-box">
+    <h3>Calcula el precio de tu piscina</h3>
+    <label>Ancho (m): <input type="number" id="ancho" placeholder="Ej: 8"></label>
+    <label>Largo (m): <input type="number" id="largo" placeholder="Ej: 4"></label>
+    <label>Profundidad (m): <input type="number" id="profundidad" placeholder="Ej: 1.5"></label>
+    <button class="btn" onclick="calcularPiscina()">Calcular</button>
+    <div class="calc-result" id="resultado"></div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <h2>Proyectos Realizados</h2>
+  <div class="grid">
+    <div><img src="img/f1.jpg" alt="Piscina 1"><p>Piscina residencial en La Habana</p></div>
+    <div><img src="img/f2.webp" alt="Piscina 2"><p>Ranchón tropical en Varadero</p></div>
+    <div><img src="img/f3.webp" alt="Piscina 3"><p>Centro recreativo en Trinidad</p></div>
+    <div><img src="img/f4.webp" alt="Piscina 4"><p>Piscina familiar </p></div>
+    <div><img src="img/f5.webp" alt="Piscina 5"><p>Piscina de motel el sintazo</p></div>
+    <div><img src="img/f6.jpg" alt="Piscina 6"><p>Piscina privada miramar</p></div>
+  </div>
+</section>
+
+<section id="equipo">
+  <h2>Únete a Nuestro Equipo</h2>
+  <p>¿Quieres formar parte de Oasis Caribe? Completa el formulario y envíanos tu solicitud.</p>
+  <a href="mailto:oasiscaribe@empresa.cu" class="btn">Enviar Solicitud</a>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <div class="contact-btn">
+    <a href="tel:+53 53109790" class="btn">📞 WhatsApp: +53 53109790</a>
+  </div><br>
+  <div class="contact-btn">
+    <a href="tel:53 53109790" class="btn">📞 Teléfono directo: +53 53109790</a>
+  </div><br>
+  <div class="contact-btn">
+    <a href="mailto:oasiscaribe@empresa.cu" class="btn">✉️ Correo: oasiscaribe@empresa.cu</a>
+  </div>
+  <p>📍 Dirección: La Habana, Cuba</p>
+</section>
+
+<footer>
+  © 2026 Oasis Caribe – Todos los derechos reservados.  
+</footer>
+
+<script>
+  function calcularPiscina() {
+    const ancho = parseFloat(document.getElementById("ancho").value);
+    const largo = parseFloat(document.getElementById("largo").value);
+    const profundidad = parseFloat(document.getElementById("profundidad").value);
+
+    if (isNaN(ancho) || isNaN(largo) || isNaN(profundidad) || ancho <= 0 || largo <= 0 || profundidad <= 0) {
+      document.getElementById("resultado").innerText = "⚠️ Por favor ingrese medidas válidas.";
+      return;
+    }
+
+    // Precio por metro cúbico (ajústalo según tu negocio) aqui cambio precios de la pisina y ajusto
+    const precioPorM3 = 250;
+
+    // Calcular volumen y costo
+    const volumen = ancho * largo * profundidad;
+    const costo = volumen * precioPorM3;
+
+    // Mostrar resultado con detalle
+    document.getElementById("resultado").innerText =
+      `Volumen: ${volumen} m³ | Cálculo: ${volumen} × ${precioPorM3} USD/m³ = ${costo.toLocaleString()} USD`;
+  }
+</script>
